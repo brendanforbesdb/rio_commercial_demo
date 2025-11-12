@@ -1,0 +1,14 @@
+# The main pipeline for demo_bundle
+resources:
+  pipelines:
+    demo_bundle_pipeline:
+      name: demo_bundle_pipeline
+      catalog: main
+      schema: demo_bundle_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
